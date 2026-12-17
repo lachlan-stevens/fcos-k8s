@@ -1,3 +1,15 @@
+# Root filesystem: OS deployments (ostree), /var/lib/kubelet, /var/log, etcd.
 [[customizations.filesystem]]
 mountpoint = "/"
-minsize = "20 GiB"
+minsize = "40 GiB"
+
+# Container images and writable layers on their own filesystem so image pulls
+# can't fill the root filesystem. kubelet tracks this as a separate "imagefs"
+# for garbage collection and eviction.
+# (bootc-image-builder doesn't allow /var itself as a mountpoint, only subdirectories.)
+[[customizations.filesystem]]
+mountpoint = "/var/lib/containers"
+minsize = "80 GiB"
+
+# Ceph OSD disks are not listed here on purpose: leave them as separate, blank
+# disks so Rook can claim them.

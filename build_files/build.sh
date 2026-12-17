@@ -20,6 +20,14 @@ dnf5 install -y --setopt=install_weak_deps=False \
     ipset \
     ipvsadm
 
+### Remove packages
+
+# Zincati is FCOS's auto-update agent: it follows the upstream FCOS update graph
+# (not this image) and reboots nodes on its own schedule, which would drain
+# Kubernetes / Ceph nodes without coordination. Updates to this image are
+# applied with `bootc upgrade` instead.
+dnf5 remove -y zincati
+
 ### Configuration
 
 # Copy the contents of system_files/ of the git repo to /. Done after the package
