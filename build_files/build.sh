@@ -16,6 +16,7 @@ dnf5 install -y --setopt=install_weak_deps=False \
     "cri-o${KUBERNETES_VERSION}" \
     "cri-tools${KUBERNETES_VERSION}" \
     containernetworking-plugins \
+    helm \
     conntrack-tools \
     ipset \
     ipvsadm
