@@ -35,10 +35,13 @@ dnf5 remove -y zincati
 # install so our files win over the packaged %config defaults.
 cp -avf "/ctx/system_files"/. /
 
-# CRI-O ships a default bridge CNI config. Remove it so pods stay pending until
-# the cluster CNI (Cilium, Calico, Flannel, ...) writes its own config.
+# CRI-O ships default bridge and loopback CNI configs. Remove them all so pods stay
+# pending until the cluster CNI (Cilium, Calico, Flannel, ...) writes its own config.
+# With the loopback one present, CRI-O reports the network ready: the node goes Ready
+# early and pods created before the real CNI get only a loopback interface, forever.
 rm -f /etc/cni/net.d/100-crio-bridge.conflist \
-      /etc/cni/net.d/110-crio-ipv4-bridge.conflist.disabled
+      /etc/cni/net.d/110-crio-ipv4-bridge.conflist.disabled \
+      /etc/cni/net.d/200-loopback.conflist
 
 # kubelet's default FlexVolume dir, and the hostPath (DirectoryOrCreate) that
 # kubeadm gives kube-controller-manager, both live under /usr, which is read-only
